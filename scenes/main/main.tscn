@@ -1,3 +1,29 @@
 [gd_scene format=3 uid="uid://bpk5aad4hj53e"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y2kv1"]
+
+[sub_resource type="Sky" id="Sky_s264w"]
+sky_material = SubResource("ProceduralSkyMaterial_y2kv1")
+
+[sub_resource type="Environment" id="Environment_wggfe"]
+background_mode = 2
+sky = SubResource("Sky_s264w")
+ambient_light_source = 3
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wggfe"]
+size = Vector2(20, 20)
+
 [node name="Main" type="Node3D" unique_id=2093682599]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=335651600]
+environment = SubResource("Environment_wggfe")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1482436838]
+transform = Transform3D(0.8660254, -0.38302222, 0.32139382, 0, 0.64278764, 0.76604444, -0.5, -0.66341394, 0.5566704, 0, 0, 0)
+shadow_enabled = true
+
+[node name="TestFloor" type="MeshInstance3D" parent="." unique_id=311097346]
+mesh = SubResource("PlaneMesh_wggfe")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=992266367]
+transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 3, 6)
