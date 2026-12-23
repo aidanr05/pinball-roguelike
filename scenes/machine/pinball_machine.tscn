@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://i1r3f0wlw12n"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_i66j4"]
+size = Vector3(8, 0.2, 16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rf7iy"]
+albedo_color = Color(0.044280134, 0.0698501, 0.13639572, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1yduu"]
+size = Vector3(0.4, 0.8, 16.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgwac"]
+emission_enabled = true
+emission = Color(0.5294118, 0.19607843, 0.54509807, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yf2r3"]
+size = Vector3(0.4, 0.8, 16.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sdu8d"]
+size = Vector3(8.8, 0.8, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lxx8n"]
+size = Vector3(0.5, 1.9, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ojm6s"]
+size = Vector3(0.5, 1.9, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_503ck"]
+size = Vector3(0.5, 3.7, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0s4yf"]
+size = Vector3(0.5, 3.7, 0.5)
+
+[node name="PinballMachine" type="Node3D" unique_id=983556577]
+
+[node name="Tilt" type="Node3D" parent="." unique_id=824558908]
+transform = Transform3D(1, 0, 0, 0, 0.9935719, -0.11320321, 0, 0.11320321, 0.9935719, 0, 3, 0)
+
+[node name="Playfield" type="MeshInstance3D" parent="Tilt" unique_id=2123430949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_i66j4")
+surface_material_override/0 = SubResource("StandardMaterial3D_rf7iy")
+
+[node name="WallLeft" type="MeshInstance3D" parent="Tilt" unique_id=1905020791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.3, 0)
+mesh = SubResource("BoxMesh_1yduu")
+surface_material_override/0 = SubResource("StandardMaterial3D_qgwac")
+
+[node name="WallRight" type="MeshInstance3D" parent="Tilt" unique_id=1846379623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.3, 0)
+mesh = SubResource("BoxMesh_yf2r3")
+surface_material_override/0 = SubResource("StandardMaterial3D_qgwac")
+
+[node name="WallTop" type="MeshInstance3D" parent="Tilt" unique_id=1186901838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, -8.2)
+mesh = SubResource("BoxMesh_sdu8d")
+surface_material_override/0 = SubResource("StandardMaterial3D_qgwac")
+
+[node name="LegFrontLeft" type="MeshInstance3D" parent="." unique_id=1435078008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.95, 8)
+mesh = SubResource("BoxMesh_lxx8n")
+
+[node name="LegFrontRight" type="MeshInstance3D" parent="." unique_id=1181110073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.95, 8)
+mesh = SubResource("BoxMesh_ojm6s")
+
+[node name="LegBackLeft" type="MeshInstance3D" parent="." unique_id=836869396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 1.85, -8)
+mesh = SubResource("BoxMesh_503ck")
+
+[node name="LegBackRight" type="MeshInstance3D" parent="." unique_id=1801592737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 1.85, -8)
+mesh = SubResource("BoxMesh_0s4yf")

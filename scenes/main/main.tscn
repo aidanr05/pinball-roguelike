@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://bpk5aad4hj53e"]
 
+[ext_resource type="PackedScene" uid="uid://i1r3f0wlw12n" path="res://scenes/machine/pinball_machine.tscn" id="1_hyk8p"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y2kv1"]
 
 [sub_resource type="Sky" id="Sky_s264w"]
@@ -26,4 +28,6 @@ shadow_enabled = true
 mesh = SubResource("PlaneMesh_wggfe")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=992266367]
-transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 3, 6)
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 8, 12)
+
+[node name="PinballMachine" parent="." unique_id=983556577 instance=ExtResource("1_hyk8p")]
